@@ -55,7 +55,13 @@ fun main() {
     }
 
     res.forEach { table ->
-        table.forEach {
+        val sortedTable = table.sortedWith(
+            compareBy<Triple<String, Int, Int>> { it.second }
+                .thenByDescending { it.third }
+                .thenBy { it.first }
+        )
+
+        sortedTable.forEach {
             println("${it.first} ${it.second} ${it.third}")
         }
         if (res.size > 1) println()
